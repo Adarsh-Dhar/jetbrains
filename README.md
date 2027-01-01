@@ -49,6 +49,12 @@ GEMINI_MODEL=gemini-2.5-flash
 
 The Riot key enables public completed-match Match-V5 import. The Gemini key and model enable server-side strategy organisation/review. Both are optional; without them, manual import and non-AI workflow features remain available. The backend loads `.env` from the project root at startup, and existing environment variables take precedence; restart the backend after editing `.env`. Gemini credentials stay on the backend and are never sent to the browser.
 
+### Local files and Git hygiene
+
+The root `.gitignore` excludes local environment files (while keeping `.env.example` templates), Python environments and caches, SQLite databases, Node dependencies/build output, generated Next.js type files, IDE/OS state, and temporary root-level `.worktree-*` directories. Keep real API keys and other secrets in local `.env` files; do not add them to Git. `package-lock.json` and `pnpm-lock.yaml` are intentionally not ignored.
+
+Ignore rules do not automatically untrack files that were already committed. Tracked local IDE/build artifacts have been removed from the Git index without deleting their local copies. If a real credential was ever committed, adding it to `.gitignore` is not enough: revoke or rotate it, and treat old Git history as exposed until it has been safely purged from every repository copy.
+
 Start the FastAPI backend from the project root (terminal 1):
 
 ```bash

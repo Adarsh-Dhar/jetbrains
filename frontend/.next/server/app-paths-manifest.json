@@ -1,8 +1,0 @@
-{
-  "/_not-found/page": "app/_not-found/page.js",
-  "/workflow/route": "app/workflow/route.js",
-  "/page": "app/page.js",
-  "/implement/page": "app/implement/page.js",
-  "/plan/page": "app/plan/page.js",
-  "/proof/page": "app/proof/page.js"
-}
