@@ -25,7 +25,6 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from fastapi import FastAPI, HTTPException
-from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 try:
@@ -52,7 +51,6 @@ RIOT_API_KEY = os.getenv("RIOT_API_KEY", "").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "").strip()
 STRATEGY_AI_GENERATION_CONTRACT = "strategy-ai-v1"
-FRONTEND_DIR = PROJECT_DIR / "frontend"
 CHAMPION_CACHE: dict[str, Any] = {}
 RIOT_HOSTS = {
     "americas": "https://americas.api.riotgames.com",
@@ -896,8 +894,4 @@ def organize_strategy(request: StrategyAIRequest) -> dict[str, Any]:
 
 @app.get("/")
 def root() -> dict[str, str]:
-    return {"name": "PLAN//PROOF API", "app": "/app/strategy-studio.html", "docs": "/docs", "health": "/api/health"}
-
-
-if FRONTEND_DIR.exists():
-    app.mount("/app", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+    return {"name": "PLAN//PROOF API", "app": "http://localhost:3000/workflow", "docs": "/docs", "health": "/api/health"}

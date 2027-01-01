@@ -67,11 +67,15 @@ Development and production builds use separate Next.js output directories, so ru
 
 Open the frontend at http://localhost:3000. The `/`, `/plan`, `/implement`, and `/proof` routes are handled by Next.js. Its `/api/*` requests are proxied to the FastAPI backend at `http://127.0.0.1:8000`; set `PLANPROOF_API_TARGET` before starting Next.js to use a different backend URL.
 
+FastAPI does not serve the frontend directory. Open the existing workflow through Next.js at http://localhost:3000/workflow; do not add a broad static mount for `frontend/`, since it would expose source, build output and local configuration files.
+
 Before generating or regenerating AI strategy, the frontend checks the backend's uncached `/api/health` response for `strategy_ai_generation_contract: strategy-ai-v1`. If that marker is missing or different, stop the old backend in its terminal with `Ctrl+C` and restart it from the project root using `./run.sh`; check the health endpoint again before retrying. This prevents a stale backend response format from being submitted to the current strategy validator.
 
 For a production build, run `npm run build` and `npm run start` from `frontend/` while the backend is available.
 
-The legacy standalone workflow can still be opened directly when needed, but the Next.js app is the primary UI. Plans use browser `localStorage`: `localhost:3000` and `127.0.0.1:8000` are separate browser origins. If you have plans saved by the old backend-hosted app, use its **Back up** action and then **Restore** in the Next.js workflow to move them to the new origin.
+Plans use browser `localStorage`: `localhost:3000` and `127.0.0.1:8000` are separate browser origins. If the old HTML app was used from port `8000` and you did not export its backup before the static mount was removed, the data remains in that browser origin. Open the same host you used before (for example, `http://127.0.0.1:8000/` or `http://localhost:8000/`), open that origin's browser developer console, and copy `localStorage.getItem('planproof-v2')` into a local `.json` file; then open `http://localhost:3000/workflow` and use **Restore** to import it. The standalone HTML file is no longer served by FastAPI.
+
+**Security boundary:** this MVP does not authenticate users or enforce team roles. In particular, `/api/ai/strategy` can spend the server's Gemini quota, and `/api/audits/signoff` trusts the coach name and report text supplied by the caller. Keep the backend bound to loopback for local development; do not expose it through a public or LAN-facing proxy. CORS is not authentication. These endpoints must be protected before the service is shared or deployed.
 
 Backend-only endpoints remain available at:
 
@@ -153,5 +157,5 @@ python -m py_compile backend/*.py
 cd frontend && npm run test:ai
 ```
 
-The included tests cover participant/role mapping, event and coordinate normalisation, timeline coverage, route analysis time windows, grouping, server import provenance, sign-off persistence, invalid/mismatched match IDs, static app serving, Gemini strategy schema/relationship validation, safe client-side generation and champion catalogue parsing.
+The included tests cover participant/role mapping, event and coordinate normalisation, timeline coverage, route analysis time windows, grouping, server import provenance, sign-off persistence, invalid/mismatched match IDs, frontend source/build/local-env isolation from the API, Gemini strategy schema/relationship validation, safe client-side generation and champion catalogue parsing.
 # jetbrains
