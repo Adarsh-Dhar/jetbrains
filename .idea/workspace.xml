@@ -9,66 +9,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/app-build-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/app-build-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/build-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/build-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/.tsbuildinfo" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/.tsbuildinfo" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/1.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/1.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/3.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/3.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/4.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/4.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/index.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/index.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/index.pack.gz.old" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-development/index.pack.gz.old" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/0.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/0.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/1.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/1.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/2.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/2.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/index.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/index.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/index.pack.old" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/client-production/index.pack.old" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/edge-server-production/index.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/edge-server-production/index.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/0.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/0.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/1.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/1.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/2.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/2.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/3.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/3.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/4.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/4.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/index.pack.gz" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/index.pack.gz" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/index.pack.gz.old" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-development/index.pack.gz.old" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-production/0.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-production/0.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-production/index.pack" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-production/index.pack" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-production/index.pack.old" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/cache/webpack/server-production/index.pack.old" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/prerender-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/prerender-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/routes-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/routes-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/app-paths-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/app-paths-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/app/plan/page.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/app/plan/page.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/app/plan/page_client-reference-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/app/plan/page_client-reference-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/app/workflow/route.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/app/workflow/route.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/app/workflow/route_client-reference-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/app/workflow/route_client-reference-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/interception-route-rewrite-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/interception-route-rewrite-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/middleware-build-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/middleware-build-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/middleware-react-loadable-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/middleware-react-loadable-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/next-font-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/next-font-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/pages-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/pages-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/server-reference-manifest.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/server-reference-manifest.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/server-reference-manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/server-reference-manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/vendor-chunks/@swc+helpers@0.5.15.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/vendor-chunks/next@15.5.31_@types+node@22.20.8_react-dom@19.3.1_react@19.3.1__react@19.3.1.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/server/webpack-runtime.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/server/webpack-runtime.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/app-pages-internals.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/app/layout.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/app/plan/page.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/app/workflow/route.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/main-app.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/polyfills.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/chunks/webpack.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/css/app/layout.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/development/_buildManifest.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/development/_ssgManifest.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/webpack/633457081244afec._.hot-update.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/webpack/987c74da5ca4713a.webpack.hot-update.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/static/webpack/webpack.987c74da5ca4713a.hot-update.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.next/trace" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.next/trace" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/app/workflow/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/app/workflow/route.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/next.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/next.config.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/strategy-studio.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/strategy-studio.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tsconfig.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/test_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_api.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -79,25 +19,37 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Adarsh-Dhar"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Adarsh-Dhar/jetbrains.git",
+    "accountId": "6bc8c483-fd50-4e10-8f78-c9ef2cc9615f"
+  }
+}]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0389006759941262" />
-      <entry key="MS500" value="1.9236926756573665" />
-      <entry key="S2" value="5.144264271069905" />
-      <entry key="S5" value="9.554512855015165" />
-      <entry key="S10" value="13.390985003038914" />
-      <entry key="S30" value="19.814160821231717" />
-      <entry key="S60" value="23.1704433456033" />
-      <entry key="M2" value="25.90309259348476" />
-      <entry key="M5" value="30.13624404203206" />
-      <entry key="M10" value="35.91686438039447" />
-      <entry key="M15" value="41.21795766825526" />
-      <entry key="M30" value="53.44284252097915" />
-      <entry key="H1" value="67.39464410309012" />
-      <entry key="H2" value="84.08029509714756" />
-      <entry key="H4" value="107.70505361074427" />
-      <entry key="D1" value="162.73790635937206" />
-      <entry key="W1" value="179.81147891162266" />
+      <entry key="MS100" value="1.0000000528193471" />
+      <entry key="MS500" value="1.0638997737084284" />
+      <entry key="S2" value="2.1188313903531295" />
+      <entry key="S5" value="3.017849552948211" />
+      <entry key="S10" value="3.4595492956708838" />
+      <entry key="S30" value="3.8075836600063915" />
+      <entry key="S60" value="3.90216975682675" />
+      <entry key="M2" value="3.9506723777659225" />
+      <entry key="M5" value="3.9823893596181232" />
+      <entry key="M10" value="4.331159382027537" />
+      <entry key="M15" value="5.989998729564698" />
+      <entry key="M30" value="17.14329790623422" />
+      <entry key="H1" value="41.16972269428421" />
+      <entry key="H2" value="72.44830825081416" />
+      <entry key="H4" value="108.3526705778963" />
+      <entry key="D1" value="182.84225589582945" />
+      <entry key="W1" value="205.7165865288319" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -105,37 +57,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.1014294167771164E-278" />
-      <entry key="S60" value="1.049490074644404E-139" />
-      <entry key="M2" value="3.2395834217448425E-70" />
-      <entry key="M5" value="1.600278856225776E-28" />
-      <entry key="M10" value="1.2650212868666596E-14" />
-      <entry key="M15" value="5.429150603307296E-10" />
-      <entry key="M30" value="2.3300537769131662E-5" />
-      <entry key="H1" value="0.004827063058333878" />
-      <entry key="H2" value="0.06947706857902014" />
-      <entry key="H4" value="0.2635850310222874" />
-      <entry key="D1" value="0.8007312731157509" />
-      <entry key="W1" value="0.9687515238111027" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="8.425666977587616E-164" />
+      <entry key="M2" value="2.902699946185896E-82" />
+      <entry key="M5" value="2.427285479973335E-33" />
+      <entry key="M10" value="4.9267489077213426E-17" />
+      <entry key="M15" value="1.3439206257992529E-11" />
+      <entry key="M30" value="3.665952298924873E-6" />
+      <entry key="H1" value="0.0019146676732333643" />
+      <entry key="H2" value="0.04375691571892791" />
+      <entry key="H4" value="0.20918153771049683" />
+      <entry key="D1" value="0.7704667334540287" />
+      <entry key="W1" value="0.9634340351941713" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.950413791916346" />
-      <entry key="MS500" value="1.895478380929971" />
-      <entry key="S2" value="5.127109456314522" />
-      <entry key="S5" value="9.541794999906058" />
-      <entry key="S10" value="13.38189602165868" />
-      <entry key="S30" value="19.809486798547887" />
-      <entry key="S60" value="23.167658702228834" />
-      <entry key="M2" value="25.901503162494414" />
-      <entry key="M5" value="30.135465395788522" />
-      <entry key="M10" value="35.916366679058484" />
-      <entry key="M15" value="41.21755381865505" />
-      <entry key="M30" value="53.442569244820326" />
-      <entry key="H1" value="67.39926017482995" />
-      <entry key="H2" value="84.14962277621042" />
-      <entry key="H4" value="107.96852414002153" />
-      <entry key="D1" value="163.53859888801242" />
-      <entry key="W1" value="180.78022392783032" />
+      <entry key="MS100" value="0.6113201828485146" />
+      <entry key="MS500" value="0.9625070447344969" />
+      <entry key="S2" value="2.050851364135632" />
+      <entry key="S5" value="2.975077658720471" />
+      <entry key="S10" value="3.4342471200390565" />
+      <entry key="S30" value="3.798110755584862" />
+      <entry key="S60" value="3.8972914497114157" />
+      <entry key="M2" value="3.9481967997454177" />
+      <entry key="M5" value="3.9813901337358764" />
+      <entry key="M10" value="4.330649940713471" />
+      <entry key="M15" value="5.989633589061468" />
+      <entry key="M30" value="17.14303743472954" />
+      <entry key="H1" value="41.17141490554511" />
+      <entry key="H2" value="72.4918884190546" />
+      <entry key="H4" value="108.56171547956058" />
+      <entry key="D1" value="183.61267698380843" />
+      <entry key="W1" value="206.68001287722788" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -178,7 +130,7 @@
       <option name="presentableId" value="Default" />
       <updated>1798719895177</updated>
       <workItem from="1798719899039" duration="4423000" />
-      <workItem from="1798759277606" duration="18543000" />
+      <workItem from="1798759277606" duration="21054000" />
     </task>
     <servers />
   </component>

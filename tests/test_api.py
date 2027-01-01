@@ -380,13 +380,21 @@ class ApiTests(unittest.TestCase):
         self.assertFalse(response.json()["connected"])
         self.assertEqual(response.json()["status"], "awaiting_entitlement_and_feed_schema")
 
-    def test_static_strategy_app_is_served(self):
-        response = self.client.get("/app/strategy-studio.html")
+    def test_api_does_not_serve_frontend_sources_builds_or_local_env_files(self):
+        for path in (
+            "/app/strategy-studio.html",
+            "/app/public/strategy-ai.js",
+            "/app/.next/server/app/page.js",
+            "/app/.env.local",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, 404)
+
+    def test_root_links_to_next_workflow(self):
+        response = self.client.get("/")
+
         self.assertEqual(response.status_code, 200)
-        self.assertIn("PLAN//PROOF", response.text)
-        helper = self.client.get("/app/public/strategy-ai.js")
-        self.assertEqual(helper.status_code, 200)
-        self.assertIn("applyGeneration", helper.text)
+        self.assertEqual(response.json()["app"], "http://localhost:3000/workflow")
 
     def test_ai_endpoint_reports_missing_server_configuration(self):
         api.GEMINI_API_KEY = ""
