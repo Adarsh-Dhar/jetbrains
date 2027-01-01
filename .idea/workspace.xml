@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0c511916-08e6-40a2-9142-18b35db092a5" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000043921483877" />
+      <entry key="MS500" value="1.1481776842571723" />
+      <entry key="S2" value="2.902405827756392" />
+      <entry key="S5" value="6.642855969130235" />
+      <entry key="S10" value="10.850882092147803" />
+      <entry key="S30" value="16.50998458442428" />
+      <entry key="S60" value="18.601363030847317" />
+      <entry key="M2" value="20.307200758755787" />
+      <entry key="M5" value="23.864731400152497" />
+      <entry key="M10" value="26.988678560590447" />
+      <entry key="M15" value="28.61437771383594" />
+      <entry key="M30" value="30.8084382800663" />
+      <entry key="H1" value="32.238326056760904" />
+      <entry key="H2" value="33.07063438906942" />
+      <entry key="H4" value="33.52214424432437" />
+      <entry key="D1" value="33.91843082205008" />
+      <entry key="W1" value="33.98829875191209" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9592683083086391" />
+      <entry key="MS500" value="1.1385506904178593" />
+      <entry key="S2" value="2.895587638221404" />
+      <entry key="S5" value="6.635535886107393" />
+      <entry key="S10" value="10.844361578204234" />
+      <entry key="S30" value="16.506463058575157" />
+      <entry key="S60" value="18.599344177060956" />
+      <entry key="M2" value="20.30605588567103" />
+      <entry key="M5" value="23.864088638101578" />
+      <entry key="M10" value="26.988099114908916" />
+      <entry key="M15" value="28.613788492062092" />
+      <entry key="M30" value="30.807920933839544" />
+      <entry key="H1" value="32.237967425867325" />
+      <entry key="H2" value="33.07042130714102" />
+      <entry key="H4" value="33.52202787115946" />
+      <entry key="D1" value="33.91840992625878" />
+      <entry key="W1" value="33.98829572817765" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3OEs7TncYIdcqU0PoyXfbrxjT2L" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/Users/adarsh/Documents/jetbrains",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-WS-263.9005.87" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0c511916-08e6-40a2-9142-18b35db092a5" name="Changes" comment="" />
+      <created>1798719895177</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798719895177</updated>
+      <workItem from="1798719899039" duration="4423000" />
+      <workItem from="1798759277606" duration="5503000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

@@ -1,0 +1,4 @@
+{
+  "/workflow/route": "app/workflow/route.js",
+  "/plan/page": "app/plan/page.js"
+}
