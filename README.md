@@ -11,6 +11,7 @@ The interface intentionally has only three main work areas: **Plan**, **Implemen
 ## What works in this build
 
 - Natural-language strategy brief and match setup.
+- Gemini gap review and complete proposal generation for strategic intent, advantage conversion, plays, assumptions, commitments and all five role assignments, with linked play references and section regeneration.
 - Structured tactical plays, player responsibilities and measurable commitments.
 - Basic coach approval and version locking in the browser.
 - Role-specific player briefings.
@@ -62,7 +63,11 @@ npm install
 npm run dev
 ```
 
+Development and production builds use separate Next.js output directories, so running a production build does not replace chunks used by the development server. If the dev server is already open when this configuration changes or reports a missing chunk, stop it with `Ctrl+C` and run `npm run dev` again; do not delete the production `.next` directory.
+
 Open the frontend at http://localhost:3000. The `/`, `/plan`, `/implement`, and `/proof` routes are handled by Next.js. Its `/api/*` requests are proxied to the FastAPI backend at `http://127.0.0.1:8000`; set `PLANPROOF_API_TARGET` before starting Next.js to use a different backend URL.
+
+Before generating or regenerating AI strategy, the frontend checks the backend's uncached `/api/health` response for `strategy_ai_generation_contract: strategy-ai-v1`. If that marker is missing or different, stop the old backend in its terminal with `Ctrl+C` and restart it from the project root using `./run.sh`; check the health endpoint again before retrying. This prevents a stale backend response format from being submitted to the current strategy validator.
 
 For a production build, run `npm run build` and `npm run start` from `frontend/` while the backend is available.
 
@@ -79,10 +84,13 @@ Backend-only endpoints remain available at:
 ### 1. Plan
 
 - Create a match plan and enter the team, opponent, game, patch, side and scheduled start.
-- Write the coaching brief in ordinary language.
-- Add the tactical plays the team actually intends to execute.
-- Add only commitments that have precise, measurable success conditions.
-- Assign play/commitment owners where appropriate.
+- Write the coaching brief in ordinary language, then use **Check for gaps and conflicts** to review material questions; this action validates and asks questions but does not generate plan content.
+- Answer the questions that matter and click **Organize with AI** to create a complete structured draft. The original brief, match context and answered clarifications are included; individual sections can also be regenerated.
+- Review, edit, accept or reject every AI proposal. Generated assumptions, plays, commitments and assignments are linked automatically; regeneration replaces only unreviewed AI drafts in the selected sections and preserves coach-authored entries.
+- AI marks unsupported details as unresolved rather than claiming they are known. Resolve open questions, unresolved fields and broken links before approval; nothing is approved automatically.
+- Gemini generation requests use a JSON Schema for the requested fields and section shapes. Blocked, truncated or malformed responses are reported without changing the existing plan.
+- If a generated relationship points to a missing, wrong-section or self target, the backend makes one bounded repair request using only generated keys and retained existing targets, then validates every link again. A failed repair is rejected atomically; section regeneration does not offer unreviewed drafts it will replace as existing targets.
+- Generated commitment rules remain human-assessed unless a coach verifies that a supported event rule exactly matches its success/failure definitions and available data.
 - Review and approve the plan before the scheduled match start.
 
 ### 2. Implement
@@ -104,6 +112,10 @@ Backend-only endpoints remain available at:
 ### Riot Match-V5
 
 The built-in server connector retrieves **public completed matches** using Riot Match-V5. It is useful for testing the Plan → Implement → Proof workflow with real public match records. Match-V5 timeline positions are sparse snapshots (commonly approximately once per minute). They are not continuous movement telemetry and cannot prove detailed jungle routes, fast rotations, wave management, vision control, or teamfight formations.
+
+The server identifies its Match-V5 client with a descriptive `User-Agent`, retries reads up to three times for connection resets, timeouts, and transient Riot 5xx responses, and does not retry TLS errors, authorization failures, or rate limits. It does not expose Riot response bodies. A reset that persists after retries indicates Riot-host reachability or an outbound firewall/proxy issue—not a browser-to-backend failure; the UI reports backend connectivity separately. Do not disable TLS verification. If the machine cannot reach Riot, use the manual paired JSON import instead.
+
+Malformed Riot response data is rejected with a sanitized JSON 502. Unexpected server-side import failures return a JSON 500 with a diagnostic reference; find the matching backend log entry by its `reference=...` value, which records only the import stage and exception type. A non-JSON 500 usually means the response was generated before reaching this handler or by a stale server/proxy, so check both the backend and Next.js terminal output. A Riot response containing Cloudflare error `1010` means the edge security layer blocked the client signature; it is not evidence that the API key is invalid. The backend now sends a descriptive User-Agent; if `1010` persists, check outbound proxy/network filtering or retry from an allowed network. A different HTTP 403 can have several causes, including credentials, product access, or provider security filtering; the status alone cannot identify which one. Never include API keys in logs or support messages.
 
 ### GRID private scrims
 
@@ -138,7 +150,8 @@ This is a **lightweight local development MVP**, not a production multi-team Saa
 ```bash
 python -m unittest discover -s tests -v
 python -m py_compile backend/*.py
+cd frontend && npm run test:ai
 ```
 
-The included tests cover participant/role mapping, event and coordinate normalisation, timeline coverage, route analysis time windows, grouping, server import provenance, sign-off persistence, invalid/mismatched match IDs, static app serving, AI configuration handling and champion catalogue parsing.
+The included tests cover participant/role mapping, event and coordinate normalisation, timeline coverage, route analysis time windows, grouping, server import provenance, sign-off persistence, invalid/mismatched match IDs, static app serving, Gemini strategy schema/relationship validation, safe client-side generation and champion catalogue parsing.
 # jetbrains

@@ -5,4 +5,6 @@ __pycache__/
 *.sqlite3
 .pytest_cache/
 node_modules/
+frontend/.next/
+frontend/.next-dev/
 .DS_Store
