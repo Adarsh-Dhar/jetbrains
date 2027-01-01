@@ -2,7 +2,7 @@
 <title>PLAN//PROOF — Plan · Implement · Proof</title>
 <meta name="description" content="A lightweight League of Legends strategy execution auditor: define the plan, brief players, import a completed match and review evidence.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
-<script src="/app/public/strategy-ai.js"></script>
+<script src="/app/public/plan-store.js"></script><script src="/app/public/strategy-ai.js"></script>
 <style>
 :root{--bg:#eef1f4;--card:#fff;--ink:#14233b;--mut:#5a687d;--line:#c9d1dc;--side:#1667c7;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a2b;--card:#18253a;--ink:#e8eef7;--mut:#9fadc2;--line:#34445e;--side:#66aaff;color-scheme:dark}}
@@ -25,7 +25,7 @@ button.q-ok{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
 .q-badge{display:inline-block;padding:2px 10px;border-radius:4px;font-weight:600}
 .q-badge.q-ok{background:#2e9e5b;color:#fff}
 .q-badge.q-no{background:#d0394b;color:#fff}
-.mut{color:var(--mut)}pre{white-space:pre-wrap;font:inherit}
+.mut{color:var(--mut)}pre{white-space:pre-wrap;font:inherit}.embedded>header,.embedded>main>nav{display:none}.embedded>main{max-width:none;padding:0}.embedded{background:transparent}
 </style></head><body>
 <header><h1>PLAN//PROOF</h1><p>Define the strategy. Play the game. Prove what happened.</p><div class="row" id="plans"></div></header>
 <main><nav id="nav"></nav><p id="msg" role="status"></p><div id="view"></div></main>
@@ -50,12 +50,14 @@ const LISTS=Object.values(SEC).flatMap(s=>Object.entries(s.lists||{})),ONES=Obje
 const AI_FIELDS=['Strategic intent','How we gain and convert advantages'],AI_LISTS=['Plays','Assumptions','Commitments','Assignments'],AI_GENERATION_CONTRACT='strategy-ai-v1';
 const uid=()=>Math.random().toString(36).slice(2,10);
 const meta=f=>{const[label,opts]=f.split(':'),[name,link]=label.split('@');return{name,link,opts:opts?.split(',')}};
-const blank=(o={})=>({match:{Game:'1',Side:'Blue'},brief:'',one:{},ai:{},aiSource:{},l:Object.fromEntries(LISTS.map(([n])=>[n,[]])),q:[],version:1,approved:null,history:[],...o});
-let S={plans:[blank()],cur:0},tab='Plan',busy=false,canSave=true;
-try{const s=localStorage.getItem(KEY),old=localStorage.getItem('planproof-v1');
-if(s)S=JSON.parse(s);else if(old){const o=JSON.parse(old);S={cur:0,plans:o.plans.map(p=>blank({brief:p.brief,match:{Opponent:p.opponent,'Our team':p.team,Game:p.game,Side:p.side}}))}}}catch(e){canSave=false}
+const blank=(o={})=>({id:o.id||PlanProofPlanStore.makeId(),match:{Game:'1',Side:'Blue'},brief:'',one:{},ai:{},aiSource:{},l:Object.fromEntries(LISTS.map(([n])=>[n,[]])),q:[],version:1,approved:null,history:[],...o});
+const store=PlanProofPlanStore.createStore({storage:localStorage,key:KEY,legacyKey:'planproof-v1',blank});
+const urlParams=new URLSearchParams(location.search),embedded=urlParams.get('embedded')==='1',routePlanId=urlParams.get('planId');if(embedded)document.body.classList.add('embedded');
+let S,tab=urlParams.get('tab')||'Plan',busy=false,canSave=true,storeReadError='';
+try{S=store.load()}catch(e){S={plans:[],cur:0,revision:0};canSave=false;storeReadError=e.message||'Saved plans could not be read.'}
+const routeSelection=store.selectPlan(S,routePlanId),invalidPlanRoute=embedded&&!routeSelection.plan;S=routeSelection.state;
 const P=()=>S.plans[S.cur],say=t=>$('msg').textContent=t;
-const save=()=>{try{if(canSave)localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Could not save on this device. Copy the plan from Approval.')}};
+const save=()=>{try{if(!canSave)return false;S=store.save(S);return true}catch(e){say(e.message||'Could not save on this device. Copy the plan from Approval.');return false}};
 function h(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k.flat(9).filter(x=>x!=null&&x!==false&&x!==''));return e}
 const lock=()=>!!P().approved||busy,btn=(t,f,p={})=>h('button',{type:'button',textContent:t,onclick:f,...p});
 const act=f=>()=>{f();save();draw()};
@@ -152,10 +154,11 @@ function proofPage(){
     block('Series comparison','Compare the supported commitment results across games.',series())
   ];
 }
-function draw(){const p=P();document.documentElement.classList.toggle('red',p.match.Side==='Red');
+function draw(){if(invalidPlanRoute||!P()){document.documentElement.classList.toggle('red',false);$('plans').replaceChildren();$('nav').replaceChildren();$('msg').textContent=storeReadError;$('view').replaceChildren(h('section',{className:'box'},h('h2',{textContent:invalidPlanRoute?'Plan not found':'No plan selected'}),h('p',{textContent:invalidPlanRoute?'This link does not match a saved plan in this browser. No plan was selected or created.':'Create or open a plan from the plan list.'}),h('a',{href:'/plans',textContent:'Back to all plans'})));return}
+const p=P();if(!TABS.includes(tab))tab='Plan';document.documentElement.classList.toggle('red',p.match.Side==='Red');
 $('plans').replaceChildren(...[S.plans.map((x,i)=>btn(`${x.match.Opponent||'New plan'} G${x.match.Game}${x.approved?' (locked)':''}`,act(()=>S.cur=i),{ariaCurrent:i===S.cur,disabled:busy})),
-btn('New match',act(()=>{S.cur=S.plans.push(blank())-1;tab='Plan'}),{disabled:busy}),
-btn('Copy to next game',act(()=>{const c=JSON.parse(JSON.stringify(p));c.l.Commitments.forEach(x=>{if(x.status==='Accepted')x.status='Unreviewed'});c.match.Game=String(Math.min(5,+c.match.Game+1));delete c.match['Scheduled start'];delete c.runs;S.cur=S.plans.push({...c,version:1,approved:null,history:[]})-1}),{disabled:busy}),
+btn('New match',act(()=>{S=store.addPlan(S,blank());tab='Plan'}),{disabled:busy}),
+btn('Copy to next game',act(()=>{const c=store.duplicatePlan(p);c.l.Commitments.forEach(x=>{if(x.status==='Accepted')x.status='Unreviewed'});c.match.Game=String(Math.min(5,+c.match.Game+1));delete c.match['Scheduled start'];delete c.runs;S=store.addPlan(S,{...c,version:1,approved:null,history:[]});tab='Plan'}),{disabled:busy}),
 btn('Back up',()=>dl('planproof-backup.json',JSON.stringify(S))),btn('Restore',restore,{disabled:busy})].flat());
 $('nav').replaceChildren(...TABS.map(n=>btn(n,()=>{tab=n;say('');draw()},{ariaCurrent:n===tab})));
 const content=tab==='Plan'?planPage():tab==='Implement'?implementPage():proofPage();
@@ -282,8 +285,10 @@ if(!games.length)return h('p',{textContent:'No approved games with real match da
 const rows={};games.forEach((p,i)=>p.l.Commitments.filter(c=>c.status==='Accepted').forEach(c=>(rows[c.Commitment]??=[])[i]=verdict(c,p.runs[p.version].data)[0]));
 const text=['SERIES vs '+m.Opponent,...Object.entries(rows).map(([n,v])=>n+': '+games.map((p,i)=>'G'+p.match.Game+' '+(v[i]||'not committed')).join(' | ')+(v.filter(x=>x==='Not fulfilled').length>1?'  << RECURRING':''))].join('\n');
 return[h('pre',{textContent:text}),btn('Download series report',()=>dl('series.txt',text))]}
-function restore(){const i=h('input',{type:'file',accept:'.json'});i.onchange=async()=>{try{const b=JSON.parse(await i.files[0].text());if(!Array.isArray(b.plans)||!b.plans.every(p=>p.match&&p.l&&p.one))throw 0;S.cur=S.plans.length;S.plans.push(...b.plans.map(p=>blank(p)));save();draw();say('Backup added.')}catch(e){say('That file is not a PLAN//PROOF backup.')}};i.click()}
+function restore(){const i=h('input',{type:'file',accept:'.json'});i.onchange=async()=>{try{const b=JSON.parse(await i.files[0].text());S=store.importPlans(S,b.plans);if(save()){draw();say('Backup added. Existing plan IDs were kept; imported collisions received new IDs.')}}catch(e){say(e.message||'That file is not a PLAN//PROOF backup.')}};i.click()}
 const EXEC={'Match session':session,'Map and timeline':mapView,'Play review':review,'Audit':audit};
 const hub=()=>P().approved?EXEC[tab]():h('p',{textContent:'Approve and lock the strategy first.'});
-draw();if(!canSave)say('Saved plans could not be read, so changes will not be saved.');
+window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){canSave=false;say('Plans changed in another tab. Reload this page before continuing to avoid overwriting newer edits.')}});
+window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='planproof:route'||event.data.planId!==routePlanId)return;if(TABS.includes(event.data.tab)){tab=event.data.tab;draw()}});
+draw();if(storeReadError)say(storeReadError);else if(!canSave)say('Saved plans could not be read, so changes will not be saved.');
 </script></body></html>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import AppShell from "../components/AppShell";
+import PlanStoreScript from "../components/PlanStoreScript";
 import "./globals.css";
+import "./plans.css";
 
 export const metadata: Metadata = {
   title: "PLAN//PROOF — Strategy Studio",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body><AppShell>{children}</AppShell></body>
+      <body><PlanStoreScript /><AppShell>{children}</AppShell></body>
     </html>
   );
 }
