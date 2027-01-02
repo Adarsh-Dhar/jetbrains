@@ -49,6 +49,12 @@ GEMINI_MODEL=gemini-2.5-flash
 
 The Riot key enables public completed-match Match-V5 import. The Gemini key and model enable server-side strategy organisation/review. Both are optional; without them, manual import and non-AI workflow features remain available. The backend loads `.env` from the project root at startup, and existing environment variables take precedence; restart the backend after editing `.env`. Gemini credentials stay on the backend and are never sent to the browser.
 
+### Local files and Git hygiene
+
+The root `.gitignore` excludes local environment files (while keeping `.env.example` templates), Python environments and caches, SQLite databases, Node dependencies/build output, generated Next.js type files, IDE/OS state, and temporary root-level `.worktree-*` directories. Keep real API keys and other secrets in local `.env` files; do not add them to Git. `package-lock.json` and `pnpm-lock.yaml` are intentionally not ignored.
+
+Ignore rules do not automatically untrack files that were already committed. Tracked local IDE/build artifacts have been removed from the Git index without deleting their local copies. If a real credential was ever committed, adding it to `.gitignore` is not enough: revoke or rotate it, and treat old Git history as exposed until it has been safely purged from every repository copy.
+
 Start the FastAPI backend from the project root (terminal 1):
 
 ```bash
@@ -65,13 +71,17 @@ npm run dev
 
 Development and production builds use separate Next.js output directories, so running a production build does not replace chunks used by the development server. If the dev server is already open when this configuration changes or reports a missing chunk, stop it with `Ctrl+C` and run `npm run dev` again; do not delete the production `.next` directory.
 
-Open the frontend at http://localhost:3000. The `/`, `/plan`, `/implement`, and `/proof` routes are handled by Next.js. Its `/api/*` requests are proxied to the FastAPI backend at `http://127.0.0.1:8000`; set `PLANPROOF_API_TARGET` before starting Next.js to use a different backend URL.
+Open the frontend at http://localhost:3000. The home page (`/`) explains the Plan → Implement → Proof workflow. Open `/plans` to see every saved match plan and create one in a popup; each plan has a detail page at `/plans/{planId}` and dedicated work areas at `/plans/{planId}/plan`, `/plans/{planId}/implement`, and `/plans/{planId}/proof`. The old `/plan`, `/implement`, and `/proof` routes redirect to `/plans`; direct `/workflow` access also returns to the plan list unless it has a valid internal embed URL. The frontend's `/api/*` requests are proxied to the FastAPI backend at `http://127.0.0.1:8000`; set `PLANPROOF_API_TARGET` before starting Next.js to use a different backend URL.
+
+FastAPI does not serve the frontend directory. The old workflow is embedded only inside a selected plan's stage pages; do not add a broad static mount for `frontend/`, since it would expose source, build output and local configuration files.
 
 Before generating or regenerating AI strategy, the frontend checks the backend's uncached `/api/health` response for `strategy_ai_generation_contract: strategy-ai-v1`. If that marker is missing or different, stop the old backend in its terminal with `Ctrl+C` and restart it from the project root using `./run.sh`; check the health endpoint again before retrying. This prevents a stale backend response format from being submitted to the current strategy validator.
 
 For a production build, run `npm run build` and `npm run start` from `frontend/` while the backend is available.
 
-The legacy standalone workflow can still be opened directly when needed, but the Next.js app is the primary UI. Plans use browser `localStorage`: `localhost:3000` and `127.0.0.1:8000` are separate browser origins. If you have plans saved by the old backend-hosted app, use its **Back up** action and then **Restore** in the Next.js workflow to move them to the new origin.
+Plans remain in browser `localStorage`; they are not server-synced. The plan directory has **Import backup** and **Export backup** controls. Existing `planproof-v2` plans are assigned stable IDs when loaded, and old `planproof-v1` data is migrated without discarding its match context. Backups import additively; an imported ID that collides with a saved plan is re-keyed instead of replacing that plan. Links to unknown plan IDs show a not-found page rather than selecting a different match. `localhost:3000` and `127.0.0.1:8000` are separate browser origins; to recover data from the old FastAPI-hosted app, use that same old origin's browser console to copy `localStorage.getItem('planproof-v2')` into a local `.json` file, then use **Import backup** at `http://localhost:3000/plans`. The standalone HTML file is no longer served by FastAPI.
+
+**Security boundary:** this MVP does not authenticate users or enforce team roles. In particular, `/api/ai/strategy` can spend the server's Gemini quota, and `/api/audits/signoff` trusts the coach name and report text supplied by the caller. Keep the backend bound to loopback for local development; do not expose it through a public or LAN-facing proxy. CORS is not authentication. These endpoints must be protected before the service is shared or deployed.
 
 Backend-only endpoints remain available at:
 
@@ -80,6 +90,12 @@ Backend-only endpoints remain available at:
 - API docs: http://127.0.0.1:8000/docs
 
 ## Minimal workflow
+
+### Plan directory
+
+- Open `/plans` to find all saved match plans. Use **Create a plan** to enter match context in the popup; saving opens that plan's detail page.
+- Open a plan card for its overview, then choose its own **Plan**, **Implement**, or **Proof** page. These routes retain the plan ID on direct visits and refreshes.
+- Use **Import backup** and **Export backup** on the directory page to move browser-local plans. Copies for the next game are available from the plan detail page.
 
 ### 1. Plan
 
@@ -151,7 +167,8 @@ This is a **lightweight local development MVP**, not a production multi-team Saa
 python -m unittest discover -s tests -v
 python -m py_compile backend/*.py
 cd frontend && npm run test:ai
+cd frontend && npm run test:plans
 ```
 
-The included tests cover participant/role mapping, event and coordinate normalisation, timeline coverage, route analysis time windows, grouping, server import provenance, sign-off persistence, invalid/mismatched match IDs, static app serving, Gemini strategy schema/relationship validation, safe client-side generation and champion catalogue parsing.
+The included tests cover participant/role mapping, event and coordinate normalisation, timeline coverage, route analysis time windows, grouping, server import provenance, sign-off persistence, invalid/mismatched match IDs, frontend source/build/local-env isolation from the API, Gemini strategy schema/relationship validation, safe client-side generation, champion catalogue parsing, and plan storage migration, stable IDs, copying, backup collision handling, unknown IDs, and stale-tab conflict detection.
 # jetbrains

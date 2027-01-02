@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const test = require("node:test");
 const vm = require("node:vm");
 const { applyGeneration } = require("../frontend/public/strategy-ai.js");
+const PlanProofPlanStore = require("../frontend/public/plan-store.js");
 
 const roles = "Top,Jungle,Mid,ADC,Support";
 const listDefinitions = [
@@ -120,7 +121,7 @@ function createWorkflow(fetchHandler) {
   const script = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]).find(value => value.trim());
   assert.ok(script, "workflow inline script exists");
   const withoutInitialRender = script.replace(
-    "draw();if(!canSave)say('Saved plans could not be read, so changes will not be saved.');",
+    "draw();if(storeReadError)say(storeReadError);else if(!canSave)say('Saved plans could not be read, so changes will not be saved.');",
     "draw=()=>{};",
   );
   assert.notEqual(withoutInitialRender, script, "initial UI render is isolated from the request test");
@@ -129,13 +130,16 @@ function createWorkflow(fetchHandler) {
   const messages = { textContent: "" };
   const context = vm.createContext({
     localStorage: { getItem: () => null, setItem: () => {} },
-    location: { protocol: "http:", origin: "http://localhost:3000" },
+    location: { protocol: "http:", origin: "http://localhost:3000", search: "" },
+    URLSearchParams,
+    window: { addEventListener() {}, parent: {} },
     document: { getElementById: () => messages },
     fetch: async (url, options) => {
       requests.push({ url, options, payload: options?.body ? JSON.parse(options.body) : null });
       return fetchHandler(requests.at(-1));
     },
     StrategyAI: require("../frontend/public/strategy-ai.js"),
+    PlanProofPlanStore,
   });
   vm.runInContext(`${withoutInitialRender}\nglobalThis.__aiTest = { runAI, fetchRiotMatch, blank, listDefinitions: LISTS, oneFields: AI_FIELDS, lists: AI_LISTS, setPlan: plan => { S = { plans: [plan], cur: 0 }; }, setRiotSession: (apiBase = '') => { S = { plans: [blank({ approved: { by: 'Coach', at: 1 }, runs: { 1: { ack: {}, data: null, reviews: {}, reflect: {}, meta: { fetchMatchId: 'NA1_123456', region: 'americas', apiBase } } } })], cur: 0 }; }, getPlan: () => P(), message: () => $('msg').textContent };`, context);
   return { hooks: context.__aiTest, requests };
@@ -225,13 +229,17 @@ function createApprovalWorkflow() {
   const storage = new Map();
   const context = vm.createContext({
     localStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) },
-    location: { protocol: "http:", origin: "http://localhost:3000" },
+    location: { protocol: "http:", origin: "http://localhost:3000", search: "" },
+    URLSearchParams,
+    window: { addEventListener() {}, parent: {} },
     document: {
       createElement: tag => new FakeElement(tag),
       getElementById: id => elements.get(id) || null,
       documentElement,
+      body: { classList: { add() {} } },
     },
     StrategyAI: require("../frontend/public/strategy-ai.js"),
+    PlanProofPlanStore,
   });
   vm.runInContext(`${script}\nglobalThis.__approvalTest = { blank, setPlan: plan => { S = { plans: [plan], cur: 0 }; }, getPlan: () => P(), draw, refreshApproval, message: () => $('msg').textContent };`, context);
   return { hooks: context.__approvalTest, elements };

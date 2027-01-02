@@ -1,0 +1,86 @@
+.sidebar{overflow-y:auto}
+.side-nav,.plan-side-nav{width:100%;display:grid;gap:5px}
+.plan-nav-caption{margin-top:27px}
+.plan-side-nav{gap:3px}
+.plan-side-nav .side-link{min-height:39px}
+.plan-parent-link{margin-bottom:4px}
+.plan-stage-link{padding-left:12px;font-size:12px}
+.welcome-actions,.detail-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.secondary-button,.icon-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:600 13px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.secondary-button:hover,.icon-button:hover{border-color:var(--green);color:var(--green)}
+.plans-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:29px 0 34px;border-bottom:1px solid var(--line)}
+.plans-hero>div{max-width:680px}
+.plans-hero-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.plans-hero h1,.plan-detail-hero h1,.not-found-panel h1{margin:8px 0 12px;font:700 clamp(38px,5vw,58px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.plans-hero h1 span{color:var(--green)}
+.plans-hero .page-description{max-width:620px;margin:0;color:var(--muted);font-size:15px}
+.plans-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:29px 0 15px}
+.plans-section-heading h2{margin:4px 0 0;font:700 23px "Space Grotesk",sans-serif;letter-spacing:-.035em}
+.plans-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.plan-card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow)}
+.plan-card-top,.plan-card-title,.plan-card-counts,.plan-card-stages,.plan-detail-hero,.plan-card-stages a,.plan-stage-nav a{display:flex;align-items:center}
+.plan-card-top{justify-content:space-between;gap:12px}
+.plan-status{display:inline-flex;align-items:center;min-height:25px;padding:3px 9px;border-radius:20px;background:#f1f3f2;color:#64716c;font:600 9px "DM Mono",monospace;letter-spacing:.07em}
+.plan-status.approved{background:var(--soft-green);color:var(--green-dark)}
+.plan-game,.plan-card-stages a>span{color:var(--muted);font:500 10px "DM Mono",monospace;letter-spacing:.06em}
+.plan-card-title{justify-content:space-between;gap:14px;margin:13px 0 3px;color:var(--ink)}
+.plan-card-title h3{margin:0;overflow:hidden;font:700 22px "Space Grotesk",sans-serif;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.04em}
+.plan-card-title>span{color:var(--green);font-size:19px}
+.plan-card-meta{min-height:21px;margin:0;color:var(--muted);font-size:12px}
+.plan-card-counts{gap:16px;flex-wrap:wrap;margin:18px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}
+.plan-card-counts strong{color:var(--ink);font-size:14px}
+.plan-card-stages{justify-content:space-between;gap:7px}
+.plan-card-stages a{gap:7px;color:var(--green-dark);font-size:11px;font-weight:700}
+.plan-card-stages a:hover,.text-link:hover,.back-link:hover{color:var(--green)}
+.empty-plans,.not-found-panel{max-width:700px;margin:22px auto;padding:40px 25px;border:1px dashed #bdcac4;border-radius:17px;background:rgba(255,255,255,.55);text-align:center}
+.empty-plans h2{margin:8px 0;font:700 24px "Space Grotesk",sans-serif}
+.empty-plans p,.not-found-panel p{max-width:500px;margin:0 auto 20px;color:var(--muted)}
+.empty-icon{display:inline-grid;width:40px;height:40px;place-items:center;border-radius:12px;background:var(--soft-green);color:var(--green);font-size:25px}
+.modal-backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(16,31,26,.48);backdrop-filter:blur(5px)}
+.create-dialog{width:min(650px,100%);max-height:min(90vh,850px);overflow:auto;padding:25px;border:1px solid rgba(255,255,255,.75);border-radius:19px;background:var(--paper);box-shadow:0 30px 80px rgba(10,30,24,.24)}
+.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.dialog-heading h2{margin:4px 0 0;font:700 28px "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.dialog-description{margin:8px 0 18px;color:var(--muted)}
+.icon-button{width:38px;min-height:38px;padding:0;font-size:22px}
+.dialog-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.create-dialog label{display:grid;gap:6px;color:#66736e;font-size:11px;font-weight:700}
+.create-dialog input,.create-dialog select{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:500 13px "DM Sans",system-ui,sans-serif}
+.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.dialog-actions .primary-link{border:0}
+.store-message{padding:12px 14px;border:1px solid #efc8b7;border-radius:10px;background:#fff2eb;color:#934d2f;font-size:13px}
+.plan-detail-page .back-link,.back-link{display:inline-block;margin:1px 0 16px;color:var(--muted);font-size:12px;font-weight:700}
+.plan-detail-hero{justify-content:space-between;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.plan-detail-hero h1{margin:6px 0;font-size:clamp(34px,4vw,47px)}
+.plan-detail-hero .page-description{margin:0;color:var(--muted)}
+.detail-actions{justify-content:flex-end}
+.plan-intent-card,.workspace-explainer{margin-top:19px;padding:22px 24px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.plan-intent-card>p:nth-child(2){max-width:850px;margin:8px 0;color:var(--ink);font:600 18px/1.5 "Space Grotesk",sans-serif}
+.plan-intent-card small{color:var(--muted)}
+.plan-detail-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.plan-detail-stats>div{display:grid;gap:4px;padding:16px;border-right:1px solid var(--line)}
+.plan-detail-stats>div:last-child{border-right:0}
+.plan-detail-stats strong{font:700 25px "Space Grotesk",sans-serif}
+.plan-detail-stats span,.plan-stage-card>span{color:var(--muted);font:500 9px "DM Mono",monospace;letter-spacing:.07em}
+.plan-stages-section{margin-top:28px}
+.plan-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan-stage-card{display:flex;min-height:190px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:transform .15s,border-color .15s}
+.plan-stage-card:hover{transform:translateY(-2px);border-color:#a6c8bc}
+.plan-stage-card h3{margin:12px 0 4px;font:700 18px "Space Grotesk",sans-serif}
+.plan-stage-card p{margin:0 0 17px;color:var(--muted);font-size:12px}
+.plan-stage-card strong{margin-top:auto;color:var(--green-dark);font-size:11px}
+.plan-stage-nav{display:flex;gap:7px;margin:16px 0}
+.plan-stage-nav a{gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);font-size:12px;font-weight:700}
+.plan-stage-nav a span{color:var(--green);font:500 9px "DM Mono",monospace}
+.plan-stage-nav a.active{border-color:var(--green);background:var(--soft-green);color:var(--green-dark)}
+.workspace-explainer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.workspace-explainer h2{margin:3px 0;font:700 19px "Space Grotesk",sans-serif}
+.workspace-explainer p:not(.eyebrow){max-width:750px;margin:5px 0 0;color:var(--muted);font-size:12px}
+.no-current-plan{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.no-current-plan h2{font:700 20px "Space Grotesk",sans-serif}
+.workflow-panel{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow)}
+.workflow-frame{display:block;width:100%;height:calc(100vh - 255px);min-height:660px;border:0;background:transparent}
+.page-heading .back-link{margin:0 0 8px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}.plan-detail-hero{align-items:flex-start;flex-direction:column}.detail-actions{justify-content:flex-start}.plan-stage-grid{grid-template-columns:1fr}.plan-stage-card{min-height:150px}.workflow-frame{height:74vh;min-height:600px}}
+@media(max-width:680px){.plan-side-nav{display:flex;gap:2px;overflow-x:auto}.plan-nav-caption{display:none}.plan-parent-link{display:none!important}.plan-stage-link{padding:0 8px;font-size:10px}.sidebar{overflow:visible}.plans-hero{align-items:flex-start;flex-direction:column;padding:15px 0 23px}.plans-hero h1{font-size:39px}.plans-hero .primary-link{min-height:42px}.plans-section-heading{align-items:flex-start}.plans-section-heading .section-aside{max-width:110px;text-align:right}.plan-card{padding:15px}.plan-card-counts{gap:10px}.dialog-form-grid{grid-template-columns:1fr}.create-dialog{padding:19px}.plan-detail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-detail-stats>div:nth-child(2){border-right:0}.plan-detail-stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.plan-stage-nav{overflow-x:auto}.workspace-explainer,.no-current-plan{align-items:flex-start;flex-direction:column}.workflow-frame{min-height:600px}}

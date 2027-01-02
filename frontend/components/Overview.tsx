@@ -1,38 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-
-type Plan = {
-  match?: { Opponent?: string; Game?: string; Tournament?: string; Side?: string };
-  approved?: { by?: string; at?: number } | null;
-  l?: { Commitments?: Array<{ status?: string }> };
-};
-
-type SavedPlans = { plans?: Plan[]; cur?: number };
+import { usePlans } from "../lib/use-plans";
 
 const stages = [
-  { href: "/plan", number: "01", name: "Plan", text: "Build a clear strategy, tactical plays, and measurable commitments.", action: "Open the planner" },
-  { href: "/implement", number: "02", name: "Implement", text: "Share an approved team briefing, then attach the completed match.", action: "Open implementation" },
-  { href: "/proof", number: "03", name: "Proof", text: "Review match evidence, assess execution, and export an audit.", action: "Open the evidence" },
+  { slug: "plan", number: "01", name: "Plan", text: "Write the coaching brief, build tactical plays and commitments, then review and lock the version.", action: "Define this plan" },
+  { slug: "implement", number: "02", name: "Implement", text: "Review role briefings and associate the completed match with the exact plan version.", action: "Brief the team" },
+  { slug: "proof", number: "03", name: "Proof", text: "Inspect the available data, assess tactical execution and export an evidence-led report.", action: "Review evidence" },
 ];
 
 export default function Overview() {
-  const [saved, setSaved] = useState<SavedPlans | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem("planproof-v2");
-      setSaved(raw ? JSON.parse(raw) as SavedPlans : { plans: [] });
-    } catch {
-      setSaved({ plans: [] });
-    }
-  }, []);
+  const { state: saved, error } = usePlans();
 
   const plans = saved?.plans ?? [];
   const approved = plans.filter((plan) => Boolean(plan.approved)).length;
   const commitments = plans.reduce((total, plan) => total + (plan.l?.Commitments?.filter((item) => item.status === "Accepted").length ?? 0), 0);
   const current = plans[saved?.cur ?? 0];
+  const currentBase = current?.id ? `/plans/${encodeURIComponent(current.id)}` : "/plans";
 
   return (
     <div className="overview-page">
@@ -40,8 +24,8 @@ export default function Overview() {
         <div className="welcome-copy">
           <p className="eyebrow">MATCH PREPARATION / EXECUTION / REVIEW</p>
           <h1>Make the plan.<br /><span>Prove the play.</span></h1>
-          <p className="welcome-description">One focused workspace to turn a team strategy into an approved plan, a shared briefing, and an evidence-led review.</p>
-          <Link className="primary-link" href="/plan">Start planning <span aria-hidden="true">↗</span></Link>
+          <p className="welcome-description">Create a separate workspace for every match. Keep the strategy, team briefing, match evidence, and analyst review connected from the first draft to the final report.</p>
+          <div className="welcome-actions"><Link className="primary-link" href="/plans">Open all plans <span aria-hidden="true">↗</span></Link><Link className="secondary-button" href="#workflow-explanation">How it works</Link></div>
         </div>
         <div className="welcome-art" aria-hidden="true">
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
@@ -52,18 +36,19 @@ export default function Overview() {
       </section>
 
       <section className="overview-section">
-        <div className="section-heading"><div><p className="eyebrow">YOUR WORKSPACE</p><h2>At a glance</h2></div><Link className="text-link" href="/plan">Open workspace <span aria-hidden="true">↗</span></Link></div>
+        <div className="section-heading"><div><p className="eyebrow">YOUR WORKSPACE</p><h2>At a glance</h2></div><Link className="text-link" href="/plans">View all plans <span aria-hidden="true">↗</span></Link></div>
         <div className="stat-grid">
-          <article className="stat-card"><span className="stat-label">SAVED MATCH PLANS</span><strong>{saved === null ? "—" : plans.length}</strong><span className="stat-note">Stored in this browser</span></article>
+          <article className="stat-card"><span className="stat-label">MATCH PLANS</span><strong>{saved === null ? "—" : plans.length}</strong><span className="stat-note">Each match has its own workspace</span></article>
           <article className="stat-card"><span className="stat-label">APPROVED</span><strong>{saved === null ? "—" : approved}</strong><span className="stat-note">Version-locked plans</span></article>
           <article className="stat-card"><span className="stat-label">ACCEPTED COMMITMENTS</span><strong>{saved === null ? "—" : commitments}</strong><span className="stat-note">Across saved matches</span></article>
         </div>
+        {error && <p className="store-message" role="alert">{error}</p>}
       </section>
 
-      <section className="overview-section workflow-section">
-        <div className="section-heading"><div><p className="eyebrow">THE MATCH CYCLE</p><h2>From intent to evidence</h2></div><span className="section-aside">THREE STEPS, ONE SOURCE OF TRUTH</span></div>
+      <section className="overview-section workflow-section" id="workflow-explanation">
+        <div className="section-heading"><div><p className="eyebrow">HOW PLAN//PROOF WORKS</p><h2>From intent to evidence</h2></div><span className="section-aside">A MATCH-BASED WORKSPACE</span></div>
         <div className="stage-grid">
-          {stages.map((stage) => <Link className="stage-card" href={stage.href} key={stage.href}>
+          {stages.map((stage) => <Link className="stage-card" href={current ? `${currentBase}/${stage.slug}` : "/plans"} key={stage.slug}>
             <div className="stage-top"><span>{stage.number}</span><span aria-hidden="true">↗</span></div>
             <h3>{stage.name}</h3><p>{stage.text}</p><span className="stage-action">{stage.action} <span aria-hidden="true">→</span></span>
           </Link>)}
@@ -73,10 +58,13 @@ export default function Overview() {
       {current && <section className="current-plan">
         <div><p className="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>{current.match?.Opponent || "Untitled match"}<span>{current.match?.Game ? ` · Game ${current.match.Game}` : ""}</span></h2><p>{current.match?.Tournament || "Match plan"} {current.match?.Side ? ` · ${current.match.Side} side` : ""}</p></div>
         <span className={`plan-status${current.approved ? " approved" : ""}`}>{current.approved ? "APPROVED / LOCKED" : "DRAFT IN PROGRESS"}</span>
-        <Link className="text-link" href="/plan">Continue plan <span aria-hidden="true">↗</span></Link>
+        <Link className="text-link" href={currentBase}>Open match workspace <span aria-hidden="true">↗</span></Link>
       </section>}
 
-      <p className="footnote">Match-V5 timelines provide sparse snapshots, not continuous telemetry. All audit conclusions retain their source and coverage limitations.</p>
+      {!current && saved && <section className="current-plan no-current-plan"><div><p className="eyebrow">GET STARTED</p><h2>Create a plan for your next match</h2><p>The plan list keeps every match separate and gives each one dedicated Plan, Implement and Proof pages.</p></div><Link className="text-link" href="/plans">Go to plans <span aria-hidden="true">↗</span></Link></section>}
+
+      <section className="workspace-explainer"><div><p className="eyebrow">YOUR PLAN, YOUR DEVICE</p><h2>Local-first by design</h2><p>Plans are stored in this browser, not shared across accounts or devices. Use the workflow’s backup and restore controls to move plans. Match evidence can be limited: Match-V5 positions are sparse snapshots, not continuous telemetry.</p></div><Link className="text-link" href="/plans">Manage plans <span aria-hidden="true">↗</span></Link></section>
+      <p className="footnote">PLAN//PROOF helps prepare, communicate, and review a strategy. It does not direct players during live gameplay.</p>
     </div>
   );
 }

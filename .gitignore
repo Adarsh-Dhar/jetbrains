@@ -1,10 +1,43 @@
+# Local environment files. Keep example templates in Git.
 .env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python environments, bytecode, and test/tool caches.
 .venv/
+venv/
 __pycache__/
 *.py[cod]
-*.sqlite3
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local SQLite databases.
+*.db
+*.sqlite
+*.sqlite3
+
+# Node dependencies and generated frontend output.
 node_modules/
-frontend/.next/
-frontend/.next-dev/
+.next/
+.next-dev/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE and operating-system state.
+.idea/
 .DS_Store
+Thumbs.db
+
+# Temporary local Git worktree copies.
+/.worktree-*/
+
+
+frontend/.next
+frontend/.next-dev
