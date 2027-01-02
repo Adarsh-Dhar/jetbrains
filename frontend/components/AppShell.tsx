@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import AccountMenu from "./AccountMenu";
+import accountStyles from "./AccountMenu.module.css";
 
 const navigation = [
   { href: "/", label: "Overview", short: "OV" },
@@ -11,6 +13,7 @@ const navigation = [
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  if (pathname === "/signin") return <>{children}</>;
   const segments = pathname.split("/").filter(Boolean);
   const planId = segments[0] === "plans" && segments.length > 1 ? decodeURIComponent(segments[1]) : null;
   const planBase = planId ? `/plans/${planId}` : null;
@@ -55,7 +58,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <div className="main-column">
         <header className="topbar">
           <div className="breadcrumb"><span>PLAN//PROOF</span><span className="crumb-slash">/</span>{currentLabel}</div>
-          <div className="topbar-status"><span className="status-dot" /> THIS BROWSER</div>
+          <div className={accountStyles.topbarActions}><AccountMenu /><div className="topbar-status"><span className="status-dot" /> THIS BROWSER</div></div>
         </header>
         <main className="page-content">{children}</main>
       </div>

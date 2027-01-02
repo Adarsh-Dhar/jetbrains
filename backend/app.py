@@ -14,7 +14,6 @@ import logging
 import os
 import re
 import socket
-import sqlite3
 import ssl
 import time
 import uuid
@@ -24,8 +23,9 @@ from typing import Any, Literal
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request as FastAPIRequest
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 try:
     from dotenv import load_dotenv
@@ -34,6 +34,7 @@ except ImportError:
 
 from .normalizer import normalize_riot_match
 from .evaluator import evaluate_route, detect_grouping
+from . import database
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
@@ -45,6 +46,8 @@ def _load_project_env(env_path: Path | None = None) -> None:
 
 
 _load_project_env()
+
+from .auth import SESSION_COOKIE, _require_same_origin, _user_for_session, router as auth_router
 
 DB_PATH = Path(os.getenv("PLANPROOF_DB", BASE_DIR / "planproof.sqlite3"))
 RIOT_API_KEY = os.getenv("RIOT_API_KEY", "").strip()
@@ -67,29 +70,48 @@ app = FastAPI(title="PLAN//PROOF API", version="0.1.0",
 logger = logging.getLogger(__name__)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500").split(","),
-    allow_credentials=False,
+    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500").split(","),
+    allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
 )
+app.include_router(auth_router)
 
 
-def db() -> sqlite3.Connection:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("""CREATE TABLE IF NOT EXISTS ingestions (
-        id TEXT PRIMARY KEY, match_id TEXT NOT NULL, provider TEXT NOT NULL,
-        fetched_at TEXT NOT NULL, source_hash TEXT NOT NULL, our_side TEXT NOT NULL,
-        payload_json TEXT NOT NULL, normalized_json TEXT NOT NULL
-    )""")
-    conn.execute("""CREATE TABLE IF NOT EXISTS audit_signoffs (
-        id TEXT PRIMARY KEY, ingestion_id TEXT NOT NULL, strategy_version TEXT NOT NULL,
-        coach TEXT NOT NULL, signed_at TEXT NOT NULL, report_text TEXT NOT NULL,
-        FOREIGN KEY(ingestion_id) REFERENCES ingestions(id)
-    )""")
-    conn.commit()
-    return conn
+@app.middleware("http")
+async def require_google_session(request: FastAPIRequest, call_next):
+    path = request.url.path
+    if (
+        not path.startswith("/api/")
+        or path == "/api/health"
+        or path == "/api/auth"
+        or path.startswith("/api/auth/")
+        or request.method == "OPTIONS"
+    ):
+        return await call_next(request)
+
+    try:
+        user = _user_for_session(request.cookies.get(SESSION_COOKIE))
+    except Exception:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Sign-in could not be verified right now. Retry shortly."},
+        )
+    if not user:
+        return JSONResponse(
+            status_code=401,
+            content={"detail": "Sign in with Google to use the PLAN//PROOF workspace."},
+        )
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        try:
+            _require_same_origin(request)
+        except HTTPException as error:
+            return JSONResponse(status_code=error.status_code, content={"detail": error.detail})
+    return await call_next(request)
+
+
+def db():
+    return database.connect(DB_PATH)
 
 
 class RiotImportRequest(BaseModel):

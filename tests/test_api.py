@@ -1,9 +1,11 @@
 import io
 import json
 import os
+import secrets
 import sqlite3
 import ssl
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -11,6 +13,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from backend import app as api
+from backend import auth
 from test_normalizer import fixture
 
 
@@ -115,7 +118,31 @@ class ApiTests(unittest.TestCase):
         def fake_get(url):
             return self.match if "/timeline" not in url else self.timeline
         api._riot_get = fake_get
-        self.client = TestClient(api.app)
+        self.session_token = secrets.token_urlsafe(32)
+        now = int(time.time())
+        conn = api.db()
+        try:
+            conn.execute(
+                "INSERT INTO auth_users(google_sub, email, name, picture, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                ("test-user", "test@example.com", "Test User", "", "coach", now, now),
+            )
+            conn.execute(
+                "INSERT INTO auth_sessions(token_hash, google_sub, expires_at, created_at) VALUES (?, ?, ?, ?)",
+                (auth._token_hash(self.session_token), "test-user", now + 3600, now),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+        self.client = self.authenticated_client()
+
+    def authenticated_client(self, raise_server_exceptions=True):
+        client = TestClient(
+            api.app,
+            raise_server_exceptions=raise_server_exceptions,
+            headers={"Origin": auth.PLANPROOF_APP_ORIGIN},
+        )
+        client.cookies.set(auth.SESSION_COOKIE, self.session_token, path="/")
+        return client
 
     def tearDown(self):
         api._riot_get = self.original_get
@@ -197,9 +224,10 @@ class ApiTests(unittest.TestCase):
             return payload if "/timeline" not in url else self.timeline
 
         with patch.object(api, "_riot_get", side_effect=malformed_metadata):
-            response = TestClient(api.app, raise_server_exceptions=False).post("/api/riot/import", json={
-                "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
-            })
+            with self.authenticated_client(raise_server_exceptions=False) as client:
+                response = client.post("/api/riot/import", json={
+                    "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
+                })
         self.assertEqual(response.status_code, 502)
         self.assertIn("application/json", response.headers["content-type"])
         self.assertIn("metadata", response.json()["detail"].lower())
@@ -211,9 +239,10 @@ class ApiTests(unittest.TestCase):
 
     def test_riot_import_sanitizes_normalization_failure(self):
         with patch.object(api, "normalize_riot_match", side_effect=ValueError("private malformed provider payload")):
-            response = TestClient(api.app, raise_server_exceptions=False).post("/api/riot/import", json={
-                "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
-            })
+            with self.authenticated_client(raise_server_exceptions=False) as client:
+                response = client.post("/api/riot/import", json={
+                    "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
+                })
         self.assertEqual(response.status_code, 502)
         self.assertIn("application/json", response.headers["content-type"])
         self.assertIn("could not be normalized", response.json()["detail"].lower())
@@ -224,9 +253,10 @@ class ApiTests(unittest.TestCase):
         conn.close()
         original_db = api.db
         with patch.object(api, "db", side_effect=sqlite3.OperationalError("private database path")):
-            response = TestClient(api.app, raise_server_exceptions=False).post("/api/riot/import", json={
-                "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
-            })
+            with self.authenticated_client(raise_server_exceptions=False) as client:
+                response = client.post("/api/riot/import", json={
+                    "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
+                })
         self.assertEqual(response.status_code, 500)
         self.assertIn("application/json", response.headers["content-type"])
         self.assertIn("could not be stored", response.json()["detail"].lower())
@@ -241,9 +271,10 @@ class ApiTests(unittest.TestCase):
         with self.assertLogs("backend.app", level="ERROR") as captured, patch.object(
             api, "_riot_get", side_effect=RuntimeError("private upstream implementation detail")
         ):
-            response = TestClient(api.app, raise_server_exceptions=False).post("/api/riot/import", json={
-                "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
-            })
+            with self.authenticated_client(raise_server_exceptions=False) as client:
+                response = client.post("/api/riot/import", json={
+                    "match_id": "NA1_123456", "region": "americas", "our_side": "Blue"
+                })
         self.assertEqual(response.status_code, 500)
         self.assertIn("application/json", response.headers["content-type"])
         detail = response.json()["detail"]
